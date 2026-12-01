@@ -22,7 +22,35 @@ The notebook contains, in order:
 
 ## 3. Evidence (output of the run)
 ```
-[PASTE THE OUTPUT OF YOUR SEEDED AWAY RUN HERE]
+==================================================
+=== HomeGuard Security System ===
+==================================================
+Mode: AWAY
+
+Time: 16:22:38
+[READING] Living Room Motion: DETECTED
+[ALERT!] 🚨 HIGH: SECURITY: Motion detected in Living Room while in AWAY mode!
+[LOG] [16:22:38] Sending notification to homeowner...
+[READING] Kitchen Temperature: 67°F (Normal)
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [16:22:38] Sending notification to homeowner...
+[READING] Bedroom Smoke: DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom - fire risk!
+[LOG] [16:22:38] Sending notification to homeowner...
+[ALERT!] 🔥 CRITICAL: SECURITY: 2 sensors triggered at once - possible break-in!
+[LOG] [16:22:38] Contacting homeowner and security service...
+
+Time: 16:23:38
+[READING] Living Room Motion: No activity
+[READING] Kitchen Temperature: 82°F (Abnormal)
+[READING] Front Door: CLOSED
+[READING] Bedroom Smoke: CLEAR
+...
+
+==================================================
+Simulation complete!
+==================================================
 ```
 
 ## 4. Final output: test results
@@ -39,7 +67,18 @@ The notebook contains, in order:
 
 **Forced test output:**
 ```
-[PASTE THE OUTPUT OF YOUR FORCED-TEST CELL HERE]
+--- Safety test ---
+[ALERT!] 🔥 CRITICAL: SAFETY: Kitchen at 30°F - frozen pipe risk!
+[ALERT!] 🚨 HIGH: SAFETY: Kitchen at 98°F - possible equipment failure!
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom - fire risk!
+
+--- Comfort test ---
+[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 80°F (outside 65-75°F range)
+80°F in AWAY gives alerts: []
+
+--- Security test ---
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+Door open in HOME gives alerts: []
 ```
 
 ## 5. Failure / limitation
