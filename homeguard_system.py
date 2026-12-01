@@ -186,10 +186,24 @@ class Sensor:
         """Returns a readable description of the sensor."""
         status = "No reading" if self.current_value is None else str(self.current_value)
         return f"{self.id} ({self.location}): {status}"
+def format_reading(sensor, reading):
+    """Formats one sensor reading like the lab's sample output."""
+    if sensor.type == "motion":
+        text = "Activity detected" if reading else "No activity"
+        return f"[READING] {sensor.location} Motion: {text}"
+    if sensor.type == "door":
+        text = "OPENED" if reading == "OPEN" else "CLOSED"
+        return f"[READING] {sensor.location}: {text}"
+    if sensor.type == "temperature":
+        status = "Abnormal" if sensor.isAbnormal() else "Normal"
+        return f"[READING] {sensor.location} Temperature: {reading}°F ({status})"
+    return f"[READING] {sensor.location} Smoke: {reading}"
+
+
 def run_simulation(duration_minutes, system_mode):
     """Runs the HomeGuard simulation for a number of simulated minutes."""
-    print(f"\n=== HomeGuard simulation: {duration_minutes} minutes in {system_mode} mode ===")
-    log_event(f"Simulation started in {system_mode} mode")
+    print("\n=== HomeGuard Security System ===")
+    print(f"Mode: {system_mode}")
 
     sensor_objects = [
         Sensor("MOTION_001", "Living Room", "motion"),
@@ -200,11 +214,14 @@ def run_simulation(duration_minutes, system_mode):
 
     total_alerts = 0
 
-    for minute in range(1, duration_minutes + 1):
-        print(f"\n--- Minute {minute} ---")
+    for minute in range(duration_minutes):
+        # Simulated clock: starts at 14:30:00 and moves forward one minute per loop
+        total_minutes = 14 * 60 + 30 + minute
+        print(f"\nTime: {total_minutes // 60:02d}:{total_minutes % 60:02d}:00")
 
         for sensor in sensor_objects:
             reading = sensor.read()
+            print(format_reading(sensor, reading))
 
             # process_reading expects a dictionary, so convert the object
             sensor_dict = {
@@ -214,15 +231,12 @@ def run_simulation(duration_minutes, system_mode):
                 "threshold": sensor.threshold,
             }
 
-            print(f"{sensor.id} ({sensor.location}): {reading}")
-
             alerts = process_reading(sensor_dict, reading, system_mode)
             for alert in alerts:
                 trigger_alert(alert)
                 total_alerts += 1
 
     print(f"\nSimulation complete. Total alerts: {total_alerts}")
-    log_event("Simulation finished")
 class_sensor = Sensor("TEST_001", "Test Room", "temperature", threshold=35)
 class_sensor.read()
 print(f"Sensor reading: {class_sensor.current_value}")
