@@ -1,0 +1,121 @@
+Initialized 4 sensors
+  - MOTION_001: Living Room (motion)
+  - TEMP_001: Kitchen (temperature)
+  - DOOR_001: Front Door (door)
+  - SMOKE_001: Bedroom (smoke)
+34°F is abnormal: True
+68°F is abnormal: False
+Motion in AWAY mode triggers alert: True
+Motion in HOME mode triggers alert: False
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion triggered while in AWAY mode!
+[LOG] [15:48:58] Sending notification to homeowner...
+Sensor reading: 45
+Is abnormal: False
+Sensor info: TEST_001 (Test Room): 45
+
+##### SCENARIO 1: AWAY mode (security alerts) #####
+
+=== HomeGuard simulation: 3 minutes in AWAY mode ===
+[LOG] [15:48:58] Simulation started in AWAY mode
+
+--- Minute 1 ---
+MOTION_001 (Living Room): True
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion triggered while in AWAY mode!
+TEMP_001 (Kitchen): 41
+DOOR_001 (Front Door): OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door door triggered while in AWAY mode!
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 2 ---
+MOTION_001 (Living Room): False
+TEMP_001 (Kitchen): 88
+DOOR_001 (Front Door): OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door door triggered while in AWAY mode!
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 3 ---
+MOTION_001 (Living Room): True
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion triggered while in AWAY mode!
+TEMP_001 (Kitchen): 63
+DOOR_001 (Front Door): OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door door triggered while in AWAY mode!
+SMOKE_001 (Bedroom): CLEAR
+
+Simulation complete. Total alerts: 7
+[LOG] [15:48:58] Simulation finished
+
+##### SCENARIO 2: SLEEP mode (safety alerts only) #####
+
+=== HomeGuard simulation: 3 minutes in SLEEP mode ===
+[LOG] [15:48:58] Simulation started in SLEEP mode
+
+--- Minute 1 ---
+MOTION_001 (Living Room): False
+TEMP_001 (Kitchen): 95
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 2 ---
+MOTION_001 (Living Room): False
+TEMP_001 (Kitchen): 63
+DOOR_001 (Front Door): CLOSED
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 3 ---
+MOTION_001 (Living Room): True
+TEMP_001 (Kitchen): 83
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+Simulation complete. Total alerts: 3
+[LOG] [15:48:58] Simulation finished
+
+##### SCENARIO 3: HOME mode (comfort alerts) #####
+
+=== HomeGuard simulation: 5 minutes in HOME mode ===
+[LOG] [15:48:58] Simulation started in HOME mode
+
+--- Minute 1 ---
+MOTION_001 (Living Room): True
+TEMP_001 (Kitchen): 30
+[ALERT!] 🔥 CRITICAL: SAFETY: Kitchen is 30°F, frozen pipe risk!
+[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 30°F, outside the comfort range (65-75°F)
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 2 ---
+MOTION_001 (Living Room): False
+TEMP_001 (Kitchen): 67
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): CLEAR
+
+--- Minute 3 ---
+MOTION_001 (Living Room): True
+TEMP_001 (Kitchen): 42
+[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 42°F, outside the comfort range (65-75°F)
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): CLEAR
+
+--- Minute 4 ---
+MOTION_001 (Living Room): True
+TEMP_001 (Kitchen): 83
+[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 83°F, outside the comfort range (65-75°F)
+DOOR_001 (Front Door): OPEN
+SMOKE_001 (Bedroom): DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
+
+--- Minute 5 ---
+MOTION_001 (Living Room): True
+TEMP_001 (Kitchen): 82
+[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 82°F, outside the comfort range (65-75°F)
+DOOR_001 (Front Door): CLOSED
+SMOKE_001 (Bedroom): CLEAR
+
+Simulation complete. Total alerts: 7
+[LOG] [15:48:58] Simulation finished
