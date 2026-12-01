@@ -84,3 +84,9 @@ Simulation complete!
 ## 3. Failure or Limitation Encountered
 1. **Stateless Random Sensor Readings (No Cross-Minute Memory):** Because `generate_reading()` independently selects random values on every 1-minute iteration, the simulator cannot track multi-minute state patterns—such as detecting whether a door has remained open for `>5 minutes` in `HOME` mode or correlating simultaneous break-in events across multiple sensors in a single cycle.
 2. **Jupyter Notebook `__name__ == "__main__"` & Truncated Output:** Running inside a `.ipynb` notebook executes the `__main__` block directly in the cell output, and longer simulation runs get truncated by the notebook viewer unless cell scrolling is expanded.
+
+---
+
+## 4. Lab Goal & Reusable Rule for Next Lab
+* **Lab Goal & Artifact Changed:** Build and test the `HomeGuard` smart home security, safety, and comfort simulator in [homeguard_system.ipynb](./homeguard_system.ipynb) using Python dictionaries, conditional logic, functions, and a `Sensor` class across `AWAY`, `HOME`, and `SLEEP` modes.
+* **Reusable Rule for Next Lab:** Verify dictionary keys and class attribute names against downstream functions first, and run a small checkpoint test after each code block before integrating the full program.
