@@ -15,6 +15,12 @@ I ran three scenarios with the command `python3 homeguard_system.py > output.txt
 
 Each simulated minute, every sensor (motion, temperature, door, smoke) generates a random reading, and the system decides which alerts to raise based on the mode.
 
+The full printed output of the run is in [output.txt](output.txt). A second run that shows the break-in alert is in [output_break_in.txt](output_break_in.txt).
+
+- In AWAY mode, motion and an open front door triggered HIGH security alerts, smoke triggered a CRITICAL safety alert, and at 14:33 smoke with two hot rooms triggered "fire confirmed". In the second file, motion in two rooms triggered the "possible break-in" alert.
+- In SLEEP mode, motion was detected and the door was opened, but there were no security alerts, because security alerts only fire in AWAY mode. Only safety alerts appeared.
+- In HOME mode, LOW comfort alerts appeared when a room was outside 65-75°F. In the learning-mode run, the comfort range changed with the average temperature (for example 46-56°F).
+
 ## Evidence
 The full printed output of the run is in [output.txt](output.txt).
 
@@ -24,48 +30,20 @@ The full printed output of the run is in [output.txt](output.txt).
 
 ## Final output
 ```
-=== HomeGuard Security System ===
-Mode: HOME
+=== Daily Summary Report ===
+Alerts by severity:
+  LOW: 10
+  MEDIUM: 0
+  HIGH: 1
+  CRITICAL: 5
+Most active sensor: TEMP_001 (6 alerts)
+Time range: 14:30:00 to 14:34:00
+Recommendations:
+  - Critical alerts occurred: check smoke detectors and temperature control.
+  - High alerts occurred: review security and equipment.
+  - Comfort alerts occurred: adjust the thermostat.
 
-Time: 14:30:00
-[READING] Living Room Motion: No activity
-[READING] Kitchen Temperature: 58°F (Normal)
-[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 58°F, outside the comfort range (65-75°F)
-[READING] Front Door: OPENED
-[READING] Bedroom Smoke: DETECTED
-[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
-
-Time: 14:31:00
-[READING] Living Room Motion: Activity detected
-[READING] Kitchen Temperature: 39°F (Normal)
-[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 39°F, outside the comfort range (65-75°F)
-[READING] Front Door: OPENED
-[READING] Bedroom Smoke: DETECTED
-[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
-
-Time: 14:32:00
-[READING] Living Room Motion: Activity detected
-[READING] Kitchen Temperature: 100°F (Abnormal)
-[ALERT!] 🚨 HIGH: SAFETY: Kitchen is 100°F, equipment failure risk!
-[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 100°F, outside the comfort range (65-75°F)
-[READING] Front Door: CLOSED
-[READING] Bedroom Smoke: CLEAR
-
-Time: 14:33:00
-[READING] Living Room Motion: Activity detected
-[READING] Kitchen Temperature: 46°F (Normal)
-[ALERT!] ℹ️ LOW: COMFORT: Kitchen is 46°F, outside the comfort range (65-75°F)
-[READING] Front Door: OPENED
-[READING] Bedroom Smoke: CLEAR
-
-Time: 14:34:00
-[READING] Living Room Motion: Activity detected
-[READING] Kitchen Temperature: 66°F (Normal)
-[READING] Front Door: CLOSED
-[READING] Bedroom Smoke: DETECTED
-[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom, fire risk!
-
-Simulation complete. Total alerts: 8
+Simulation complete. Total alerts: 16
 ```
 
 ## Failure or limitation

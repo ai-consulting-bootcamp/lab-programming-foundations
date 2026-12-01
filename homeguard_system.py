@@ -15,6 +15,10 @@ ALERT_SEVERITIES = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
 # Current system state
 current_mode = "AWAY"
 
+# Comfort range for HOME mode (learning mode can adjust these)
+COMFORT_MIN = 65
+COMFORT_MAX = 75
+
 
 def create_sensor(sensor_id, location, sensor_type, threshold=None):
     """Creates a sensor data structure (a dictionary)."""
@@ -115,8 +119,8 @@ def process_reading(sensor, reading_value, system_mode):
 
     # Comfort notifications (only in HOME mode)
     if system_mode == "HOME" and sensor["type"] == "temperature":
-        if reading_value < 65 or reading_value > 75:
-            message = f"COMFORT: {sensor['location']} is {reading_value}°F, outside the comfort range (65-75°F)"
+        if reading_value < COMFORT_MIN or reading_value > COMFORT_MAX:
+            message = f"COMFORT: {sensor['location']} is {reading_value}°F, outside the comfort range ({COMFORT_MIN}-{COMFORT_MAX}°F)"
             alerts.append(create_alert("LOW", message, sensor["id"], timestamp))
 
     return alerts
@@ -199,29 +203,82 @@ def format_reading(sensor, reading):
         return f"[READING] {sensor.location} Temperature: {reading}°F ({status})"
     return f"[READING] {sensor.location} Smoke: {reading}"
 
+def print_daily_summary(alerts):
+    """Prints a summary report of all alerts from a simulation run."""
+    print("\n=== Daily Summary Report ===")
 
-def run_simulation(duration_minutes, system_mode):
+    if len(alerts) == 0:
+        print("No alerts were triggered.")
+        return
+
+    # Count alerts per severity and per sensor
+    severity_counts = {}
+    sensor_counts = {}
+    for alert in alerts:
+        severity_counts[alert["severity"]] = severity_counts.get(alert["severity"], 0) + 1
+        sensor_counts[alert["sensor_id"]] = sensor_counts.get(alert["sensor_id"], 0) + 1
+
+    print("Alerts by severity:")
+    for severity in ALERT_SEVERITIES:
+        print(f"  {severity}: {severity_counts.get(severity, 0)}")
+
+    most_active = max(sensor_counts, key=sensor_counts.get)
+    print(f"Most active sensor: {most_active} ({sensor_counts[most_active]} alerts)")
+
+    print(f"Time range: {alerts[0]['timestamp']} to {alerts[-1]['timestamp']}")
+
+    print("Recommendations:")
+    if severity_counts.get("CRITICAL", 0) > 0:
+        print("  - Critical alerts occurred: check smoke detectors and temperature control.")
+    if severity_counts.get("HIGH", 0) > 0:
+        print("  - High alerts occurred: review security and equipment.")
+    if severity_counts.get("LOW", 0) > 0:
+        print("  - Comfort alerts occurred: adjust the thermostat.")
+def run_simulation(duration_minutes, system_mode, learning_mode=False):
     """Runs the HomeGuard simulation for a number of simulated minutes."""
+    global COMFORT_MIN, COMFORT_MAX                     
+    COMFORT_MIN, COMFORT_MAX = 65, 75                   
+    temperature_history = []
+
     print("\n=== HomeGuard Security System ===")
     print(f"Mode: {system_mode}")
 
     sensor_objects = [
         Sensor("MOTION_001", "Living Room", "motion"),
+        Sensor("MOTION_002", "Hallway", "motion"),                    
         Sensor("TEMP_001", "Kitchen", "temperature", threshold=35),
+        Sensor("TEMP_002", "Bedroom", "temperature", threshold=35), 
         Sensor("DOOR_001", "Front Door", "door"),
         Sensor("SMOKE_001", "Bedroom", "smoke"),
     ]
 
     total_alerts = 0
+    all_alerts = []  # keeps every alert for the summary
 
     for minute in range(duration_minutes):
         # Simulated clock: starts at 14:30:00 and moves forward one minute per loop
         total_minutes = 14 * 60 + 30 + minute
-        print(f"\nTime: {total_minutes // 60:02d}:{total_minutes % 60:02d}:00")
+        clock = f"{total_minutes // 60:02d}:{total_minutes % 60:02d}:00"
+        print(f"\nTime: {clock}")
+
+        motion_rooms = []         #
+        hot_rooms = []            
+        smoke_detected = False    
+        minute_alerts = []        
 
         for sensor in sensor_objects:
             reading = sensor.read()
+            if sensor.type == "temperature":
+                temperature_history.append(reading)
             print(format_reading(sensor, reading))
+
+            # Remember what happened this minute
+            if sensor.type == "motion" and reading:
+                motion_rooms.append(sensor.location)
+            if sensor.type == "temperature" and reading >= 80:
+                hot_rooms.append(sensor.location)
+            if sensor.type == "smoke" and reading == "DETECTED":
+                smoke_detected = True
 
             # process_reading expects a dictionary, so convert the object
             sensor_dict = {
@@ -234,8 +291,38 @@ def run_simulation(duration_minutes, system_mode):
             alerts = process_reading(sensor_dict, reading, system_mode)
             for alert in alerts:
                 trigger_alert(alert)
-                total_alerts += 1
+                alert["timestamp"] = clock
+                minute_alerts.append(alert)
 
+        # Challenge 2: motion in two different rooms while AWAY = possible break-in
+        if system_mode == "AWAY" and len(motion_rooms) >= 2:
+            rooms = ", ".join(motion_rooms)
+            alert = create_alert("CRITICAL",
+                                 f"SECURITY: Motion in {len(motion_rooms)} rooms ({rooms}), possible break-in!",
+                                 "MOTION_ALL", clock)
+            trigger_alert(alert)
+            minute_alerts.append(alert)
+
+        # Challenge 4: smoke plus high temperatures in several rooms = fire confirmed
+        if smoke_detected and len(hot_rooms) >= 2:
+            rooms = ", ".join(hot_rooms)
+            alert = create_alert("CRITICAL",
+                                 f"SAFETY: Smoke and high temperatures in {rooms}, fire confirmed!",
+                                 "SMOKE_ALL", clock)
+            trigger_alert(alert)
+            minute_alerts.append(alert)
+
+        total_alerts += len(minute_alerts)
+        all_alerts.extend(minute_alerts)
+
+        # Learning mode: move the comfort range to the average temperature seen so far
+        if learning_mode:                                                                
+            average = sum(temperature_history) / len(temperature_history)                
+            COMFORT_MIN = round(average - 5)                                             
+            COMFORT_MAX = round(average + 5)                                             
+            print(f"[LEARNING] Average temperature {average:.1f}°F, comfort range now {COMFORT_MIN}-{COMFORT_MAX}°F")   # NEW
+
+    print_daily_summary(all_alerts)
     print(f"\nSimulation complete. Total alerts: {total_alerts}")
 class_sensor = Sensor("TEST_001", "Test Room", "temperature", threshold=35)
 class_sensor.read()
@@ -243,10 +330,13 @@ print(f"Sensor reading: {class_sensor.current_value}")
 print(f"Is abnormal: {class_sensor.isAbnormal()}")
 print(f"Sensor info: {class_sensor}")
 print("\n##### SCENARIO 1: AWAY mode (security alerts) #####")
-run_simulation(3, "AWAY")
+run_simulation(10, "AWAY")
 
 print("\n##### SCENARIO 2: SLEEP mode (safety alerts only) #####")
 run_simulation(3, "SLEEP")
 
 print("\n##### SCENARIO 3: HOME mode (comfort alerts) #####")
 run_simulation(5, "HOME")
+
+print("\n##### BONUS: HOME mode with learning mode #####")
+run_simulation(5, "HOME", learning_mode=True)
