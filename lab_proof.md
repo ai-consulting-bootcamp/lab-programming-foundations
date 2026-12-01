@@ -90,6 +90,66 @@ Simulation complete!
 ==================================================
 ```
 
+### Step 7: test checklist
+- AWAY mode, security alert observed: `SECURITY: Living Room motion detected while in AWAY mode!` (Section 3).
+- AWAY mode, safety alert observed: `CRITICAL: Smoke detected in Bedroom` (Section 3).
+- HOME mode, comfort alert observed: `LOW: Temperature outside comfort range in Kitchen` (HOME run above).
+- HOME mode, no security alert: motion was DETECTED and the door was OPEN, and no `SECURITY:` alert appeared (HOME run above).
+- HOME mode, smoke test: `CRITICAL: Smoke detected in Bedroom` still raised an alert (HOME run above).
+
+### Extra: possible break-in rule (Challenge 2)
+`run_simulation` counts how many sensors raise a security alert in the same simulated minute. If two or more do (for example motion and an open door in AWAY mode), it adds one more alert: `CRITICAL: SECURITY: Multiple sensors triggered at once - possible break-in!`. This rule is not visible in the two runs above because the readings are random, and in those runs only one sensor triggered per minute. I ran the AWAY simulation again until it happened. In the run below, minutes 1 and 2 both show motion and an open door, followed by the possible break-in alert. The same run also shows the frozen pipe safety alert (32°F) and the equipment failure alert (100°F).
+
+Run: `run_simulation(duration_minutes=3, system_mode="AWAY")`
+
+```text
+==================================================
+=== HomeGuard Security System ===
+==================================================
+Mode: AWAY
+
+
+Time: 18:41:00
+[READING] Living Room Motion: DETECTED
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion detected while in AWAY mode!
+[LOG] [18:41:00] Sending notification to homeowner...
+[READING] Kitchen Temperature: 40°F (Abnormal)
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [18:41:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[ALERT!] 🔥 CRITICAL: SECURITY: Multiple sensors triggered at once - possible break-in!
+[LOG] [18:41:00] Sending notification to homeowner...
+
+Time: 18:41:01
+[READING] Living Room Motion: DETECTED
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion detected while in AWAY mode!
+[LOG] [18:41:01] Sending notification to homeowner...
+[READING] Kitchen Temperature: 32°F (Abnormal)
+[ALERT!] 🔥 CRITICAL: SAFETY: Frozen pipe risk in Kitchen (32°F)!
+[LOG] [18:41:01] Sending notification to homeowner...
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [18:41:01] Sending notification to homeowner...
+[READING] Bedroom Smoke: DETECTED
+[ALERT!] 🔥 CRITICAL: Smoke detected in Bedroom
+[LOG] [18:41:01] Sending notification to homeowner...
+[ALERT!] 🔥 CRITICAL: SECURITY: Multiple sensors triggered at once - possible break-in!
+[LOG] [18:41:01] Sending notification to homeowner...
+
+Time: 18:41:01
+[READING] Living Room Motion: No activity
+[READING] Kitchen Temperature: 100°F (Abnormal)
+[ALERT!] 🔥 CRITICAL: SAFETY: Equipment failure risk in Kitchen (100°F)!
+[LOG] [18:41:01] Sending notification to homeowner...
+[READING] Front Door: CLOSED
+[READING] Bedroom Smoke: CLEAR
+
+==================================================
+Simulation complete!
+==================================================
+```
+
 ## 4. One failure or limitation
 Failure: I put # before the opening `"""`, so Python treated the line as a comment and gave "unterminated triple-quoted string literal". I removed the #.
 
