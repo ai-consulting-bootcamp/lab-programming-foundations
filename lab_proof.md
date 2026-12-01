@@ -109,3 +109,8 @@ Simulation complete!
 
 ### Evidence
 The simulation accurately read and formatted all four sensors across multiple time steps, triggering `CRITICAL` safety alerts (`temperature -> 33`, `smoke -> DETECTED`), `HIGH` security alerts in `AWAY` mode (`motion -> True`, `door -> OPEN`), `LOW` comfort notifications in `HOME` mode (`temperature -> 83`), and homeowner notification logs.
+
+### Failure or Limitation
+In Step 3, calling `should_trigger_security_alert` raised a `NameError: name 'sensor_type' is not defined` because `sensor_type` was referenced directly instead of extracting `sensor["type"]` from the sensor dictionary first ([Step 3 Error](./Step%203%20Checkpoint%20Error.png)).
+
+In Step 4, testing `process_reading(test_sensor, True, "AWAY")` produced no alert output because the function was missing its `return alerts` statement at the end ([Step 4 Missing Alert](./Step%204%20Missing%20Alert.png)).
