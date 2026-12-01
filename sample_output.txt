@@ -1,0 +1,141 @@
+=== Fixed test cases ===
+
+[TEST] Security test, mode AWAY
+[READING] Front Door: OPENED
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Security test, mode HOME
+[READING] Front Door: OPENED
+
+[TEST] Security test, mode SLEEP
+[READING] Front Door: OPENED
+[ALERT!] 🚨 MEDIUM: SECURITY: Front Door opened while in SLEEP mode!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Safety test, mode HOME
+[READING] Kitchen Temperature: 30°F (Out of range)
+[ALERT!] 🚨 CRITICAL: SAFETY: Kitchen Temperature at 30°F - frozen pipe risk!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Safety test, mode AWAY
+[READING] Kitchen Temperature: 100°F (Out of range)
+[ALERT!] 🚨 CRITICAL: SAFETY: Kitchen Temperature at 100°F - equipment failure risk!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Safety test, mode SLEEP
+[READING] Bedroom Smoke: DETECTED
+[ALERT!] 🚨 CRITICAL: SAFETY: Smoke detected in Bedroom! Fire risk!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Comfort test, mode HOME
+[READING] Kitchen Temperature: 80°F (Out of range)
+[ALERT!] 🚨 LOW: COMFORT: Kitchen Temperature at 80°F is outside comfort range (65-75°F)
+[LOG] [09:00:00] Sending notification to homeowner...
+
+[TEST] Comfort test, mode AWAY
+[READING] Kitchen Temperature: 80°F (Out of range)
+
+[TEST] Edge case: two security sensors at once, mode AWAY
+[READING] Living Room Motion: Motion detected
+[ALERT!] 🚨 HIGH: SECURITY: Motion detected in Living Room while in AWAY mode!
+[LOG] [09:00:00] Sending notification to homeowner...
+[READING] Front Door: OPENED
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [09:00:00] Sending notification to homeowner...
+[ALERT!] 🚨 CRITICAL: SECURITY: 2 security sensors triggered at once - possible break-in!
+[LOG] [09:00:00] Sending notification to homeowner...
+
+=== HomeGuard Security System ===
+Mode: AWAY
+
+Time: 14:30:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: OPENED
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [14:30:00] Sending notification to homeowner...
+[READING] Kitchen Temperature: 64°F (Out of range)
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: DETECTED
+[ALERT!] 🚨 CRITICAL: SAFETY: Smoke detected in Kids Bedroom! Fire risk!
+[LOG] [14:30:00] Sending notification to homeowner...
+
+Time: 14:31:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 61°F (Out of range)
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+Time: 14:32:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 28°F (Out of range)
+[ALERT!] 🚨 CRITICAL: SAFETY: Kitchen Temperature at 28°F - frozen pipe risk!
+[LOG] [14:32:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+=== HomeGuard Security System ===
+Mode: HOME
+
+Time: 14:30:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: OPENED
+[READING] Kitchen Temperature: 64°F (Out of range)
+[ALERT!] 🚨 LOW: COMFORT: Kitchen Temperature at 64°F is outside comfort range (65-75°F)
+[LOG] [14:30:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: DETECTED
+[ALERT!] 🚨 CRITICAL: SAFETY: Smoke detected in Kids Bedroom! Fire risk!
+[LOG] [14:30:00] Sending notification to homeowner...
+
+Time: 14:31:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 61°F (Out of range)
+[ALERT!] 🚨 LOW: COMFORT: Kitchen Temperature at 61°F is outside comfort range (65-75°F)
+[LOG] [14:31:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+Time: 14:32:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 28°F (Out of range)
+[ALERT!] 🚨 CRITICAL: SAFETY: Kitchen Temperature at 28°F - frozen pipe risk!
+[LOG] [14:32:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+=== HomeGuard Security System ===
+Mode: SLEEP
+
+Time: 14:30:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: OPENED
+[ALERT!] 🚨 MEDIUM: SECURITY: Front Door opened while in SLEEP mode!
+[LOG] [14:30:00] Sending notification to homeowner...
+[READING] Kitchen Temperature: 64°F (Out of range)
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: DETECTED
+[ALERT!] 🚨 CRITICAL: SAFETY: Smoke detected in Kids Bedroom! Fire risk!
+[LOG] [14:30:00] Sending notification to homeowner...
+
+Time: 14:31:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 61°F (Out of range)
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+Time: 14:32:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Kitchen Temperature: 28°F (Out of range)
+[ALERT!] 🚨 CRITICAL: SAFETY: Kitchen Temperature at 28°F - frozen pipe risk!
+[LOG] [14:32:00] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[READING] Kids Bedroom Smoke: CLEAR
+
+Total alerts: 19, log lines: 19
