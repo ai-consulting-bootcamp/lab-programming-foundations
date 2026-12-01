@@ -122,6 +122,17 @@ test passed the mode as fixed text (`process_sensor(sensor, "AWAY", now)`) and i
 `system_state`. I fixed it so that everything reads the mode from `system_state["mode"]`.
 Now the mode is set in exactly one place, and the program cannot disagree with itself.
 
+## Screenshots
+
+1. **Step 3 – if/else and modes:** the kitchen at 80°F gives no alert in AWAY mode, but a
+   LOW COMFORT alert in HOME mode.
+   ![Step 3 test](screenshots/01_step3_if_else_away_vs_home.png)
+2. **The mode bug (before the fix):** `system_state` said HOME, but the test still passed
+   `"AWAY"` (line 158), so the AWAY door alert still appeared.
+   ![Mode bug](screenshots/02_mode_bug_hardcoded_away.jpg)
+3. **Final program:** end of the full run (SLEEP mode, 3 time steps), 19 alerts in total.
+   ![Final run](screenshots/03_final_run_sleep_mode.jpg)
+
 ## Not implemented
 
 - "Door left open for > 5 minutes" – door readings are random each minute, so this would
