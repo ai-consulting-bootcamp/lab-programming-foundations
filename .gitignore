@@ -1,0 +1,23 @@
+# Python environments
+.conda/
+.venv/
+venv/
+
+# Confidential information
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
+
+# Local VS Code settings
+.vscode/
