@@ -193,3 +193,155 @@ the correct sequence.
 
 All supporting screenshots are also available in the
 [Screenshots folder](screenshots/).
+
+## 8. Actual Simulation Output
+
+### Three-Minute AWAY Mode Verification
+
+Following the AI reviewer's feedback, the actual
+simulation output is included below to demonstrate
+three consecutive monitoring cycles.
+
+### Simulation Input
+
+```python
+review_alerts = run_simulation(
+    duration_minutes=3,
+    system_mode="AWAY"
+)
+```
+
+### Observed Output
+
+==================================================
+=== HomeGuard Security System ===
+==================================================
+Mode: AWAY
+Duration: 3 minutes
+
+Minute 1 of 3
+Time: 17:49:54
+[READING] Living Room Motion: No activity
+[READING] Kitchen Temperature: 94°F (Outside comfort range)
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [17:49:54] Sending notification to homeowner...
+[READING] Bedroom Smoke: DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom! Fire risk.
+[LOG] [17:49:54] Sending notification to homeowner...
+
+Minute 2 of 3
+Time: 17:50:54
+[READING] Living Room Motion: No activity
+[READING] Kitchen Temperature: 33°F (Safety risk)
+[ALERT!] 🔥 CRITICAL: SAFETY: Low temperature in Kitchen! Frozen pipe risk.
+[LOG] [17:50:54] Sending notification to homeowner...
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [17:50:54] Sending notification to homeowner...
+[READING] Bedroom Smoke: DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Smoke detected in Bedroom! Fire risk.
+[LOG] [17:50:54] Sending notification to homeowner...
+
+Minute 3 of 3
+Time: 17:51:54
+[READING] Living Room Motion: DETECTED
+[ALERT!] 🚨 HIGH: SECURITY: Motion detected in Living Room while in AWAY mode!
+[LOG] [17:51:54] Sending notification to homeowner...
+[READING] Kitchen Temperature: 53°F (Outside comfort range)
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [17:51:54] Sending notification to homeowner...
+[READING] Bedroom Smoke: CLEAR
+[ALERT!] 🔥 CRITICAL: SECURITY: Multiple sensors triggered! Possible break-in.
+[LOG] [17:51:54] Sending urgent notification to homeowner...
+
+==================================================
+Simulation complete!
+Total alerts recorded: 8
+
+### Verification
+
+The simulation demonstrates three consecutive time
+iterations, sensor reading generation, conditional
+alert processing, timestamped notifications and
+successful simulation completion.
+
+## 9. Controlled Integration Testing
+
+Following the AI reviewer's optional recommendation,
+a deterministic integration test was implemented
+to verify simultaneous security triggers and prolonged
+door openings.
+
+### Test Configuration
+
+| Parameter | Value |
+|---|---|
+| System mode | AWAY |
+| Duration | 6 simulated minutes |
+| Motion | DETECTED |
+| Temperature | 70°F |
+| Front door | OPEN |
+| Smoke | CLEAR |
+| Testing method | unittest.mock.patch.object |
+
+Fixed sensor readings were supplied for all six
+simulation cycles to eliminate randomness and
+ensure reproducible results.
+
+### Actual Test Results
+
+| Test criterion | Expected | Actual | Result |
+|---|---:|---:|---|
+| Motion security alerts | 6 | 6 | PASS |
+| Door security alerts | 6 | 6 | PASS |
+| Combined CRITICAL alerts | 6 | 6 | PASS |
+| Prolonged door-opening alerts | 1 | 1 | PASS |
+| Temperature alerts | 0 | 0 | PASS |
+| Smoke alerts | 0 | 0 | PASS |
+| Total alerts | 19 | 19 | PASS |
+
+### Actual Observed Output
+
+```text
+Minute 6 of 6
+Time: 17:57:02
+[READING] Living Room Motion: DETECTED
+[ALERT!] 🚨 HIGH: SECURITY: Motion detected in Living Room while in AWAY mode!
+[LOG] [17:57:02] Sending notification to homeowner...
+[READING] Kitchen Temperature: 70°F (Normal)
+[READING] Front Door: OPEN
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [17:57:02] Sending notification to homeowner...
+[ALERT!] ⚠️ MEDIUM: COMFORT: Front Door left open for more than 5 minutes!
+[READING] Bedroom Smoke: CLEAR
+[ALERT!] 🔥 CRITICAL: SECURITY: Multiple sensors triggered! Possible break-in.
+[LOG] [17:57:02] Sending urgent notification to homeowner...
+
+==================================================
+Simulation complete!
+Total alerts recorded: 19
+==================================================
+
+=== CONTROLLED TEST RESULTS ===
+Combined security alerts: 6
+Extended door alerts: 1
+PASS: Simultaneous security detection
+PASS: Prolonged door-opening detection
+```
+
+### Conclusion
+
+All six simulation cycles completed successfully.
+
+The simultaneous motion and door activity generated
+six combined CRITICAL security alerts.
+
+The prolonged door-opening alert was correctly
+generated during the sixth simulation cycle.
+
+Both automated assertions passed successfully,
+confirming deterministic and reproducible behaviour.
+
+All 19 recorded alerts matched the expected results.
