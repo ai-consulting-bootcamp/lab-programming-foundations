@@ -115,6 +115,10 @@ door in the same minute while the house is AWAY is a much stronger signal of a b
 **CRITICAL** "possible break-in" alert when there are 2 or more. This matters because the
 homeowner should be able to tell "check your camera" apart from "call the police".
 
+> **Note on scope:** `check_break_in()` implements the required System Requirement
+> "Multiple sensors triggered simultaneously (possible break-in)". It was not built as a
+> bonus challenge. I did not attempt the Bonus Challenges (1–4).
+
 ## Design choice: one source of truth for the mode
 
 While testing I changed `system_state["mode"]` to `"HOME"`, but still got AWAY alerts. The
